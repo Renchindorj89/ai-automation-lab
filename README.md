@@ -29,6 +29,18 @@ python nemotron_chat.py "Give me one AI automation idea for a small business."
 
 Never commit an API key to this repository. Keys belong in environment variables or secure credential storage only. The `.gitignore` file blocks common secret files, but it is not a substitute for care.
 
+## Project 1: Inbox-to-Action v1
+
+An email triage agent for small businesses. It classifies each email (Lead, Support, Billing, Spam/Newsletter, Urgent Human Needed), extracts key data, suggests who should handle it, and drafts a reply that a human must approve before sending. V1 uses sample emails only and sends nothing.
+
+```powershell
+$env:NVIDIA_API_KEY = "nvapi-your-key-here"
+python inbox_to_action.py --limit 1
+python inbox_to_action.py
+```
+
+Use `--dry-run` to test the script without calling the model.
+
 ## Workflow
 
 1. Plan the task with Rumi.
