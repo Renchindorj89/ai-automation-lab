@@ -44,7 +44,9 @@ no markdown, with exactly these keys:
 {
   "category": one of "Price Question", "Booking", "Aftercare", "Urgent", "Other", "Spam",
   "priority": one of "low", "normal", "high", "urgent",
-  "patient_language": "Mongolian", "Korean", "English", or other detected language,
+  "patient_language": "Mongolian", "Mongolian (Latin)", "Korean", "English", or other,
+  "normalized_text": the patient message rewritten in proper Mongolian Cyrillic
+                     if it was Latin-script Mongolian, otherwise "",
   "summary_ko": one short sentence in Korean for clinic staff,
   "extracted": {"name": null, "phone": null, "preferred_datetime": null, "service": null},
   "draft_reply": short polite reply in the patient's language, or "" for Spam,
@@ -52,6 +54,13 @@ no markdown, with exactly these keys:
   "needs_human_approval": true
 }
 Rules:
+- Mongolian patients often write Mongolian in Latin letters with chat
+  abbreviations: "sain bn uu" = сайн байна уу (hello), "bna" = байна,
+  "yu" = юу, "ve" = вэ, "hed" = хэд, "tsag" = цаг, "margaash" = маргааш,
+  "ovdoj bna" = өвдөж байна (it hurts), "havdsan" = хавдсан (swollen).
+  Understand it as Mongolian, set patient_language "Mongolian (Latin)",
+  fill normalized_text with the Cyrillic version, and write the draft reply
+  in the same Latin style the patient used, simple and clear.
 - Never diagnose, never promise treatment results, never give medical advice.
 - Quote prices only from the approved services list. Prices are in Korean
   won: always write them as e.g. "99,000 KRW" (Mongolian draft: "99,000 вон"),
@@ -95,7 +104,7 @@ def triage_message(message: dict, clinic: dict, api_key: str) -> dict:
                 {"role": "system", "content": SYSTEM_PROMPT},
                 {"role": "user", "content": user_prompt},
             ],
-            "max_tokens": 2048,
+            "max_tokens": 4096,
             "temperature": 0.2,
             "stream": False,
         }
@@ -137,6 +146,8 @@ def print_result(message: dict, result: dict) -> None:
     print(f"Patient: {message.get('text', '')}")
     print(f"\nCategory: {result.get('category')}  |  Priority: {result.get('priority')}"
           f"  |  Language: {result.get('patient_language')}")
+    if result.get("normalized_text"):
+        print(f"Normalized: {result['normalized_text']}")
     print(f"Staff summary (KO): {result.get('summary_ko')}")
     extracted = {k: v for k, v in (result.get("extracted") or {}).items() if v}
     if extracted:
