@@ -24,3 +24,7 @@ Thumbs.db
 
 # Local agent state
 .opencode/
+
+# Message-to-Action local demo outputs (may contain patient data in pilots)
+results.json
+approvals.json

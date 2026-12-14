@@ -57,3 +57,27 @@ Use `--dry-run` to test the script without calling the model.
 - A personal research agent that compares tools and prices
 
 Pick one idea, build the smallest useful version, then improve it.
+
+## Project 2: Message-to-Action unified demo (Facebook + Instagram + Email)
+
+One brain, many doors. Sample patient messages for a fictional Seoul clinic
+arrive from Facebook, Instagram, and email. The system classifies each one
+(Price Question, Booking, Aftercare, Urgent, Other, Spam), writes a Korean
+summary for staff, extracts name/phone/date/service, drafts a reply in the
+patient's language using only `clinic_info.json` approved prices, and flags
+urgent symptoms. Staff approve, edit, or reject drafts; a report summarizes
+channels, categories, languages, urgent cases, and draft acceptance.
+
+Safety: no diagnosis, no promised results, prices only from the approved
+list, urgent symptoms escalate to staff. Nothing is sent automatically.
+
+```powershell
+$env:NVIDIA_API_KEY = "nvapi-your-key-here"
+py -3.13 message_to_action.py            # triage samples, save results.json
+py -3.13 message_to_action.py --approve  # review queue
+py -3.13 message_to_action.py --report   # weekly-style report
+py -3.13 message_to_action.py --dry-run  # no model call
+```
+
+`results.json` and `approvals.json` are gitignored: in a real pilot they may
+contain patient data and must never be committed.
