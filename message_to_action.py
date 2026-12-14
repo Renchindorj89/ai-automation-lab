@@ -60,7 +60,14 @@ Rules:
   "ovdoj bna" = өвдөж байна (it hurts), "havdsan" = хавдсан (swollen).
   Understand it as Mongolian, set patient_language "Mongolian (Latin)",
   fill normalized_text with the Cyrillic version, and write the draft reply
-  in the same Latin style the patient used, simple and clear.
+  in the same Latin style the patient used. Keep Latin drafts short, simple
+  sentences with common chat words only, for example:
+  "Sain bn uu! Laser toning 1 udaa 99,000 won. Ta ner, utasnii dugaar,
+  husen ognoo tsagaa ilgeene uu? Bid tsagiin huvaaria shalgaad hariu ogno.
+  Bayarlalaa." and for urgent: "Sain uu. Havdsan, ovdoj bga bol shuud
+  emnelegt holbogdooroi. Ih ovdoj bga bol oirhon turgen tuslamj ruu
+  odooroi. Bid tand hurdan hariu ogno." Do not mix Cyrillic words into a
+  Latin draft, and do not invent unusual transliterations.
 - Never diagnose, never promise treatment results, never give medical advice.
 - Quote prices only from the approved services list. Prices are in Korean
   won: always write them as e.g. "99,000 KRW" (Mongolian draft: "99,000 вон"),
