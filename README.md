@@ -1,1 +1,47 @@
-# ai-automation-lab
+# AI Automation Lab
+
+A private lab for building AI automation systems, experimenting with AI agents, and learning by shipping small projects.
+
+## Current stack
+
+- **OpenCode** on Windows as the local coding agent
+- **Nvidia Nemotron 3 Ultra** through Nvidia's free API as the model
+- **Rumi** for planning, reviewing, and committing through GitHub
+- **GitHub** as the shared home for code between PC and cloud
+
+## First experiment
+
+`nemotron_chat.py` sends one prompt to Nemotron 3 Ultra and prints the reply.
+
+### Run it on Windows
+
+1. Set your Nvidia API key for the current terminal session:
+
+```powershell
+$env:NVIDIA_API_KEY = "nvapi-your-key-here"
+```
+
+2. Run the script:
+
+```powershell
+python nemotron_chat.py "Give me one AI automation idea for a small business."
+```
+
+Never commit an API key to this repository. Keys belong in environment variables or secure credential storage only. The `.gitignore` file blocks common secret files, but it is not a substitute for care.
+
+## Workflow
+
+1. Plan the task with Rumi.
+2. Rumi commits code to this repository, or prepares a prompt for OpenCode.
+3. On the PC, run `git pull`, then run and test the code with OpenCode.
+4. Commit and push local changes from the PC.
+5. Review the result together and iterate.
+
+## Ideas to build
+
+- An AI assistant that summarizes email and calendar each morning
+- A content pipeline that turns saved videos into notes and tasks
+- A small business automation that answers common customer questions
+- A personal research agent that compares tools and prices
+
+Pick one idea, build the smallest useful version, then improve it.
